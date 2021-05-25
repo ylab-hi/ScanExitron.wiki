@@ -1,1 +1,3 @@
 # Welcome
+
+Thank you for your interest in using DoubletDecon to remove doublets in your single-cell RNA-sequencing dataset. In this vignette I am going to show you how to prepare data, select appropriate parameters, and run DoubletDecon using a real data set with biologically verified doublets. While this vignette accurately portrays the steps I would take to run the software and analyze the results, I do not go into detail on all of the parameters and limitations you should consider when running this on your data. Before starting, please read the original paper DePasquale et al., 2019

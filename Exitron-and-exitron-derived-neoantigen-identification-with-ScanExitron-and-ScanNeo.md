@@ -67,7 +67,7 @@ curl --header "X-Auth-Token: $token" 'https://api.gdc.cancer.gov/data/21ebc131-0
 + Install ScanNeo by running the following code:
      ```$ git clone https://github.com/ylab-hi/ScanNeo.git```
 
-##  Preparing the reference genome sequences and gene annotation files
+# Preparing the reference genome sequences and gene annotation files
 
 ScanExitron utilized annotated coding sequence (CDS) to probe the exitrons, and it also extracted splice sites using the reference genome sequences. The human reference genome sequences and gene annotation will be used for ScanExitron. 
 
@@ -91,3 +91,7 @@ ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.a
 gunzip gencode.v19.annotation.gtf.gz
 grep -P "\tCDS\t" gencode.v19.annotation.gtf | gtf2bed  > gencode.hg19.CDS.bed
 ```
+
+# Run ScanExitron
+
+# Run ScanNeo

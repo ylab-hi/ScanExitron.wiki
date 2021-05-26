@@ -40,7 +40,7 @@ curl --header "X-Auth-Token: $token" 'https://api.gdc.cancer.gov/data/21ebc131-0
 
    2. Install other dependent packages via conda.
 
-      ```conda install -c bioconda samtools betools pyfaidx bedops```
+    ```conda install -c bioconda samtools betools pyfaidx bedops```
 
 + Install ScanExitron by running the following code:
 
@@ -50,13 +50,17 @@ curl --header "X-Auth-Token: $token" 'https://api.gdc.cancer.gov/data/21ebc131-0
 
 + Install ScanNeo dependencies
    1. Install transIndel v2.0
-  $ git clone https://github.com/cauyrd/transIndel
+
+  ```$ git clone https://github.com/cauyrd/transIndel```
+
    Add the directory of transIndel_build_RNA.py and transIndel.py to the $PATH environment variable.  
-   2. Install IEDB HLA class I binding prediction tools (https://downloads.iedb.org/tools/mhci/3.1/IEDB_MHC_I-3.1.tar.gz)
+   2. Install [IEDB HLA class I binding prediction tools](https://downloads.iedb.org/tools/mhci/3.1/IEDB_MHC_I-3.1.tar.gz)
    3. Install other dependent packages via conda.
+
    ```conda install -c bioconda optitype ensembl-vep sambamba bedtools picard bwa yara razers3 pyfaidx pyvcf``` 
    ```conda install -c conda-forge coincbc```
    ```conda install -c anaconda hdf5```
+
   4. configure VEP, optitype and yara index according to the [ScanNeo manual](https://github.com/ylab-hi/ScanNeo).
 + Install ScanNeo by running the following code:
      ```$ git clone https://github.com/ylab-hi/ScanNeo.git```

@@ -28,6 +28,19 @@ Here shows the first two lines in "__obtain_bam.sh__", as followed.
 token=$(<gdc-user-token.txt)
 curl --header "X-Auth-Token: $token" 'https://api.gdc.cancer.gov/data/21ebc131-0bdc-4dcb-900f-6da23466ad6a' --output BAMs/TCGA-EJ-A65D-01A-11R-A30B-07.bam && samtools index BAMs/TCGA-EJ-A65D-01A-11R-A30B-07.bam BAMs/TCGA-EJ-A65D-01A-11R-A30B-07.bai
 ```
+
+HLA class I four-digit types of 495 out of 496 TCGA PRAD samples were obtained from (Thorsson et al., 2018) (https://gdc.cancer.gov/about-data/publications/panimmune). 
+```
+token=$(<gdc-user-token.txt)
+curl --header "X-Auth-Token: $token" 'https://api.gdc.cancer.gov/data/2cf05dd5-9653-497a-8c7e-45ba0d1d237a' --output OptiTypeCallsHLA_20171207.tsv
+```
+
+For the last remaining sample used in this study, ScanNeo was employed for HLA class I typing.
+
+```
+ScanNeo_utils.py TCGA-M7-A725-01A-12R-A32O-07.bam
+```
+
 # Software installation
 
 ## Installing ScanExitron

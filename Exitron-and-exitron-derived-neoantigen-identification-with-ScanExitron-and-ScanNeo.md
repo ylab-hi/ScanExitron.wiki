@@ -22,7 +22,7 @@ TCGA PRAD RNA-seq dataset is available at [NCI Genomic Data Commons](https://por
 The metainfo for this dataset and downloading commands are available at GitHub [TCGA_data](https://github.com/ylab-hi/ScanExitron/tree/master/TCGA_data). But before you start the downloading work, you have to have an [eRA commons](https://era.nih.gov/register-accounts/register-in-era-commons.htm?q=manage-accounts/register-in-era-commons.htm) account.
 Once you got one, you can login [NCI Genomic Data Commons](https://portal.gdc.cancer.gov/) to obtain an authentication token [__gdc-user-token.txt__](https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/#authentication) so as to download GDC controlled data such as PRAD RNA-seq data.
 
-You can create a folder named __BAMs__. Then run __obtain_.bam.sh__ to download PRAD RNA-seq BAM files.
+You can create a folder named __BAMs__. Then run __obtain_bam.sh__ to download PRAD RNA-seq BAM files.
 Here shows the first two lines in "__obtain_bam.sh__", as followed.
 ```
 token=$(<gdc-user-token.txt)

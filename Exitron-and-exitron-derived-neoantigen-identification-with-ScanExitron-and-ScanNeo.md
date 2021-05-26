@@ -6,7 +6,7 @@ Through this tutorial I will show you the following things:
 
 * Data preparation
 * Software installation
-* Software configuration
+* Preparing the reference genome sequences and gene annotation files 
 * Run ScanExitron
 * Run ScanNeo
 
@@ -67,5 +67,27 @@ curl --header "X-Auth-Token: $token" 'https://api.gdc.cancer.gov/data/21ebc131-0
 + Install ScanNeo by running the following code:
      ```$ git clone https://github.com/ylab-hi/ScanNeo.git```
 
+##  Preparing the reference genome sequences and gene annotation files
 
+ScanExitron utilized annotated coding sequence (CDS) to probe the exitrons, and it also extracted splice sites using the reference genome sequences. The human reference genome sequences and gene annotation will be used for ScanExitron. 
 
+ScanNeo utilized reference genome sequences to update the reference and alternate allele sequences to each exitron splicing event.
+
+For hg38 reference genome, you can run the following commands for preparation.
+```
+wget https://hgdownload.cse.ucsc.edu/goldenpath/hg38/bigZips/hg38.fa.gz
+gunzip hg38.fa.gz
+wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_21/gencode.v21.annotation.gtf.gz
+gunzip gencode.v21.annotation.gtf.gz
+grep -P "\tCDS\t" gencode.v21.annotation.gtf | gtf2bed  > gencode.hg38.CDS.bed
+```
+
+For hg19 reference genome, you can run the following commands for preparation.
+
+```
+wget https://hgdownload.cse.ucsc.edu/goldenpath/hg19/bigZips/hg19.fa.gz
+gunzip hg19.fa.gz
+ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz
+gunzip gencode.v19.annotation.gtf.gz
+grep -P "\tCDS\t" gencode.v19.annotation.gtf | gtf2bed  > gencode.hg19.CDS.bed
+```

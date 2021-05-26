@@ -32,18 +32,19 @@ curl --header "X-Auth-Token: $token" 'https://api.gdc.cancer.gov/data/21ebc131-0
 
 ## Installing ScanExitron
 
-   a. Install ScanExitron dependencies
++ Install ScanExitron dependencies
 
-         i.  Install RegTools v0.4.2
+   1. Install RegTools v0.4.2
 
-               ```git clone --depth 1 --branch 0.4.2 https://github.com/griffithlab/regtools.git```
+     ```git clone --depth 1 --branch 0.4.2 https://github.com/griffithlab/regtools.git```
 
-       	   ii. Install other dependent packages via conda.
+   2. Install other dependent packages via conda.
 
-	   ```$conda install -c bioconda samtools betools pyfaidx bedops```
+      ```conda install -c bioconda samtools betools pyfaidx bedops```
 
-          b.   Install ScanExitron by running the following code:
-            ```git clone https://github.com/ylab-hi/ScanExitron.git```
++ Install ScanExitron by running the following code:
+
+    ```git clone https://github.com/ylab-hi/ScanExitron.git```
 
 ## Installing ScanNeo
 

@@ -40,6 +40,7 @@ For the last remaining sample used in this study, ScanNeo was employed for HLA c
 ```
 ScanNeo_utils.py TCGA-M7-A725-01A-12R-A32O-07.bam
 ```
+HLA class I four-digit type for this sample will be "HLA-A*31:01,HLA-C*17:01,HLA-B*40:01,HLA-A*30:04,HLA-C*03:04,HLA-B*41:01".
 
 # Software installation
 
@@ -106,5 +107,8 @@ grep -P "\tCDS\t" gencode.v19.annotation.gtf | gtf2bed  > gencode.hg19.CDS.bed
 ```
 
 # Run ScanExitron
+
+
+
 
 # Run ScanNeo

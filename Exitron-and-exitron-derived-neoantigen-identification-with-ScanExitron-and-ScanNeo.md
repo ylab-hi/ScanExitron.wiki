@@ -111,11 +111,12 @@ grep -P "\tCDS\t" gencode.v19.annotation.gtf | gtf2bed  > gencode.hg19.CDS.bed
 
 + Run ScanExitron with the following command
 
- ```ScanExitron.py -i example.bam --ao 3 --pso 0.05 -m 50 -r hg38```
+```ScanExitron.py -i example.bam --ao 3 --pso 0.05 -m 50 -r hg38
+```
 
 Note: In practice, the different parameter settings will result in the different number of exitrons identified. For example, if you set a higher alternate allele observation (AO) and percent spliced out (PSO), you will get a smaller number of exitrons.  Additional details for running ScanExitron and updates to the parameters can be found at the project [GitHub repository](https://github.com/ylab-hi/ScanExitron).
 
-    Multiple files will be generated in this step, including 
+  Multiple files will be generated in this step, including 
   * “example.hq.bam”
   * “example.hq.bam.bai”
   * “example.hq.janno”

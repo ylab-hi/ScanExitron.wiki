@@ -23,7 +23,7 @@ TCGA PRAD RNA-seq dataset is available at [NCI Genomic Data Commons](https://por
 The metainfo for this dataset and downloading commands are available at GitHub [TCGA_data](https://github.com/ylab-hi/ScanExitron/tree/master/TCGA_data). But before you start the downloading work, you have to have an [eRA commons](https://era.nih.gov/register-accounts/register-in-era-commons.htm?q=manage-accounts/register-in-era-commons.htm) account.
 Once you got one, you can login [NCI Genomic Data Commons](https://portal.gdc.cancer.gov/) to obtain an authentication token [__gdc-user-token.txt__](https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/#authentication) so as to download GDC controlled data such as PRAD RNA-seq data.
 
-You can create a folder named __BAMs__. Then run __obtain_bam.sh__ to download PRAD RNA-seq BAM files.
+You can create a folder named __BAMs__. Then run [__obtain_bam.sh__](https://github.com/ylab-hi/ScanExitron/blob/master/TCGA_data/obtain_bam.sh) to download PRAD RNA-seq BAM files.
 Here shows the first two lines in "__obtain_bam.sh__", as followed.
 ```
 token=$(<gdc-user-token.txt)
@@ -41,7 +41,7 @@ For the last remaining sample used in this study, ScanNeo was employed for HLA c
 ```
 ScanNeo_utils.py TCGA-M7-A725-01A-12R-A32O-07.bam
 ```
-HLA class I four-digit type for this sample will be "HLA-A*31:01,HLA-C*17:01,HLA-B*40:01,HLA-A*30:04,HLA-C*03:04,HLA-B*41:01".
+HLA class I four-digit type for this sample will be "HLA-A\*31:01,HLA-C\*17:01,HLA-B\*40:01,HLA-A\*30:04,HLA-C\*03:04,HLA-B\*41:01".
 
 # Software installation
 
@@ -123,7 +123,7 @@ Note: In practice, the different parameter settings will result in the different
   * “example.hq.janno”
   * “example.hq.exitron” 
 
-The identified exitrons are stored in the [example.hq.exitron](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.hq.exitron) file. Figure 2 illustrates these detected EIS events using Integrative Genomics Viewer (IGV)  (Robinson et al., 2011). In order to feed the ScanExitron results to ScanNeo, output files of ScanExitron are required to be converted to VCF format using the utility script named exitron2vcf.py contained in the ScanExitron utils folder with the following command:
+The identified exitrons are stored in the [example.hq.exitron](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.hq.exitron) file. In order to feed the ScanExitron results to ScanNeo, output files of ScanExitron are required to be converted to VCF format using the utility script named exitron2vcf.py contained in the ScanExitron utils folder with the following command:
 
 ```
    exitron2vcf.py -i example.hq.exitron -o example.vcf  
@@ -132,7 +132,7 @@ The output VCF file is available at [ScanExiton Github repository](https://githu
 
 # Run ScanNeo for the example dataset
 
-+ ScanNeo first added corresponding reference and alternate allele sequences to each EIS event. Next, these events were annotated with variant effect predictor (VEP) (McLaren et al., 2016).  Run this annotation step of ScanNeo using the following command.  
++ ScanNeo first added corresponding reference and alternate allele sequences to each EIS event. Next, these events were annotated with variant effect predictor (VEP) [McLaren et al., 2016](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-0974-4).  Run this annotation step of ScanNeo using the following command.  
     
 ```
 ScanNeo.py anno -i example.vcf -o example.vep.vcf

@@ -106,9 +106,41 @@ gunzip gencode.v19.annotation.gtf.gz
 grep -P "\tCDS\t" gencode.v19.annotation.gtf | gtf2bed  > gencode.hg19.CDS.bed
 ```
 
-# Run ScanExitron
+# Run ScanExitron for example dataset
 
++ Run ScanExitron with the following command
 
+ ```ScanExitron.py -i example.bam --ao 3 --pso 0.05 -m 50 -r hg38```
 
+Note: In practice, the different parameter settings will result in the different number of exitrons identified. For example, if you set a higher alternate allele observation (AO) and percent spliced out (PSO), you will get a smaller number of exitrons.  Additional details for running ScanExitron and updates to the parameters can be found at the project [GitHub repository](https://github.com/ylab-hi/ScanExitron).
 
-# Run ScanNeo
+    Multiple files will be generated in this step, including 
+  * “example.hq.bam”
+  * “example.hq.bam.bai”
+  * “example.hq.janno”
+  * “example.hq.exitron” 
+
+The identified exitrons are stored in the [example.hq.exitron](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.hq.exitron) file. Figure 2 illustrates these detected EIS events using Integrative Genomics Viewer (IGV)  (Robinson et al., 2011). In order to feed the ScanExitron results to ScanNeo, output files of ScanExitron are required to be converted to VCF format using the utility script named exitron2vcf.py contained in the ScanExitron utils folder with the following command:
+
+```
+   exitron2vcf.py -i example.hq.exitron -o example.vcf  
+```
+The output VCF file is available at [ScanExiton Github repository](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.vcf)
+
+# Run ScanNeo for example dataset
+
++ ScanNeo first added corresponding reference and alternate allele sequences to each EIS event. Next, these events were annotated with variant effect predictor (VEP) (McLaren et al., 2016).  Run this annotation step of ScanNeo using the following command.  
+    
+```
+ScanNeo.py anno -i example.vcf -o example.vep.vcf
+```
+
++ Neoantigen prediction step of ScanNeo used VEP annotated VCF file as input to predict neoantigens using the following command.
+    
+```
+ScanNeo.py hla -i example.vep.vcf --alleles HLA-A*68:02,HLA-A*23:01,HLA-B*07:02,HLA-B*53:01,HLA-C*07:02,HLA-C*04:01 -t 16 --af PSO -e 9 -p /path/to/iedb/ -o example.tsv
+```
+
+The putative exitron-derived neoantigens are stored in the [example.tsv](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.tsv) file.
+ 
+

@@ -148,4 +148,20 @@ The putative exitron-derived neoantigens are stored in the [example.tsv](https:/
  
 # Run this protocol for the TCGA-PRAD dataset
 
++ In the Data Preparation step, you already downloaded data in the [__BAMs__](https://github.com/ylab-hi/ScanExitron/tree/master/TCGA_data/BAMs) folder.
+You can run [__gen_EIS_cmd.py__](https://github.com/ylab-hi/ScanExitron/blob/master/TCGA_data/BAMs/gen_EIS_cmd.py) to generate the [commands](https://github.com/ylab-hi/ScanExitron/blob/master/TCGA_data/BAMs/run_ScanExitron.sh) for exitron calling with ScanExitron.
+
++ According to the metainfo in [PRAD.info.txt](https://github.com/ylab-hi/ScanExitron/blob/master/TCGA_data/PRAD.info.txt), you can separate the exitrons identified into two groups (tumors and normals), and put them into these two folders([tumors](https://github.com/ylab-hi/ScanExitron/tree/master/TCGA_data/tumors) and [normals](https://github.com/ylab-hi/ScanExitron/tree/master/TCGA_data/normals)).
+
++ In the __normals__ directory, we then used [normal_sample_count.py](https://github.com/ylab-hi/ScanExitron/blob/master/TCGA_data/normals/normal_sample_count.py) to obtain the number of normal samples for every exitron identified in normal samples. The summarized results are available in [normal.stats.txt](https://github.com/ylab-hi/ScanExitron/blob/master/TCGA_data/normals/normal.stats.txt).
+
++ We can begin to call tumor-specific exitrons(TSEs), by excluding the EIS events in tumor samples that were also found in more than three normal samples. This action has been achieved using [gen_TSEs.py](https://github.com/ylab-hi/ScanExitron/blob/master/TCGA_data/TSEs/gen_TSEs.py). 
+
+
+
+ 
+
+
+
+
 

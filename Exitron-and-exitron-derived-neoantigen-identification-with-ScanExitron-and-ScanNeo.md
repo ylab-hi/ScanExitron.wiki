@@ -9,7 +9,7 @@ Through this tutorial I will show you the following things:
 * Preparing the reference genome sequences and gene annotation files 
 * Run ScanExitron for the example dataset
 * Run ScanNeo for the example dataset
-
+* Run this protocol for the TCGA-PRAD dataset
 
 # Data preparation
 
@@ -144,4 +144,6 @@ ScanNeo.py hla -i example.vep.vcf --alleles HLA-A*68:02,HLA-A*23:01,HLA-B*07:02,
 
 The putative exitron-derived neoantigens are stored in the [example.tsv](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.tsv) file.
  
+# Run this protocol for the TCGA-PRAD dataset
+
 

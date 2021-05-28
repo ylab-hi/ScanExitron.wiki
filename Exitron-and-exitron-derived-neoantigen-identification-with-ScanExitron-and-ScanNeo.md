@@ -121,12 +121,15 @@ Note: In practice, the different parameter settings will result in the different
   * “example.hq.bam”
   * “example.hq.bam.bai”
   * “example.hq.janno”
-  * “example.hq.exitron” 
+  * “example.exitron” 
 
-The identified exitrons are stored in the [example.hq.exitron](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.hq.exitron) file. In order to feed the ScanExitron results to ScanNeo, output files of ScanExitron are required to be converted to VCF format using the utility script named exitron2vcf.py contained in the ScanExitron utils folder with the following command:
+"example.hq.bam" is the mapping quality filtered (MAPQ>50) BAM file. 
+"example.hq.janno" is annotated junction file. For a more detailed explanation, please refer to [RegTools](https://regtools.readthedocs.io/en/latest/commands/junctions-annotate/). Researchers may use them for other purpose of interest, so we kept them. 
+
+The identified exitrons are stored in the [example.exitron](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.exitron) file. In order to feed the ScanExitron results to ScanNeo, output files of ScanExitron are required to be converted to VCF format using the utility script named exitron2vcf.py contained in the ScanExitron utils folder with the following command:
 
 ```
-   exitron2vcf.py -i example.hq.exitron -o example.vcf  
+   exitron2vcf.py -i example.exitron -o example.vcf  
 ```
 The output VCF file is available at [ScanExiton Github repository](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.vcf)
 

@@ -168,7 +168,10 @@ You can run [__gen_EIS_cmd.py__](https://github.com/ylab-hi/ScanExitron/blob/mas
    __Note__: We didn't provide __PRAD.info.with.HLA.txt__ used in gen_neoantigen.py here. Because it contains the HLA class I types for the PRAD cohort, which is a controlled dataset by NCI. You can follow the instructions in the __Data preparation__ section to obtain it. Or if you do have difficulty in obtaining the four-digit HLA type data, you may contact the authors for another option.
 
  # Thank you
-Thank you for using this tutorial! If you have any questions, please do not hesitate to contact me through GitHub or at my email:![email](https://user-images.githubusercontent.com/1468563/120046029-e7ee6900-bfd6-11eb-8eaf-a54cb93eb703.png) 
+Thank you for using this tutorial!
+ 
+If you have any questions, please do not hesitate to contact me through GitHub or at my email:
+![email](https://user-images.githubusercontent.com/1468563/120046029-e7ee6900-bfd6-11eb-8eaf-a54cb93eb703.png) 
 
 
  

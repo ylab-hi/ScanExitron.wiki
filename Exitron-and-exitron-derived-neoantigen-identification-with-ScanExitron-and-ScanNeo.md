@@ -7,8 +7,9 @@ Through this tutorial I will show you the following things:
 * Data preparation
 * Software installation
 * Preparing the reference genome sequences and gene annotation files 
-* Run ScanExitron
-* Run ScanNeo
+* Run ScanExitron for the example dataset
+* Run ScanNeo for the example dataset
+
 
 # Data preparation
 
@@ -106,7 +107,7 @@ gunzip gencode.v19.annotation.gtf.gz
 grep -P "\tCDS\t" gencode.v19.annotation.gtf | gtf2bed  > gencode.hg19.CDS.bed
 ```
 
-# Run ScanExitron for example dataset
+# Run ScanExitron for the example dataset
 
 + Run ScanExitron with the following command
 
@@ -127,7 +128,7 @@ The identified exitrons are stored in the [example.hq.exitron](https://github.co
 ```
 The output VCF file is available at [ScanExiton Github repository](https://github.com/ylab-hi/ScanExitron/blob/master/example_data/example.vcf)
 
-# Run ScanNeo for example dataset
+# Run ScanNeo for the example dataset
 
 + ScanNeo first added corresponding reference and alternate allele sequences to each EIS event. Next, these events were annotated with variant effect predictor (VEP) (McLaren et al., 2016).  Run this annotation step of ScanNeo using the following command.  
     

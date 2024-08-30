@@ -49,9 +49,9 @@ HLA class I four-digit type for this sample will be "HLA-A\*31:01,HLA-C\*17:01,H
 
 + Install ScanExitron dependencies
 
-   1. Install RegTools v0.4.2
+   1. Install RegTools v0.5.0
 
-     ```git clone --depth 1 --branch 0.4.2 https://github.com/griffithlab/regtools.git```
+     ```conda install -c bioconda regtools=0.5.0```
 
    2. Install other dependent packages via conda.
 
@@ -114,7 +114,7 @@ grep -P "\tCDS\t" gencode.v19.annotation.gtf | gtf2bed  > gencode.hg19.CDS.bed
 + Run ScanExitron with the following command
 
 ```
-   ScanExitron.py -i example.bam --ao 3 --pso 0.05 -m 50 -r hg38
+   ScanExitron.py -i example.bam -s 0 --ao 3 --pso 0.05 -m 50 -r hg38
 ```
 
 Note: In practice, the different parameter settings will result in the different number of exitrons identified. For example, if you set a higher alternate allele observation (AO) and percent spliced out (PSO), you will get a smaller number of exitrons.  Additional details for running ScanExitron and updates to the parameters can be found at the project [GitHub repository](https://github.com/ylab-hi/ScanExitron).
